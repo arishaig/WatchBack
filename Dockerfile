@@ -76,7 +76,8 @@ WORKDIR /app
 #           and setting DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false re-enables it.
 # shadow:  provides groupmod/usermod to rename the built-in 'app' user; removed after use
 # hadolint ignore=DL3018
-RUN apk add --no-cache su-exec curl icu-libs shadow && \
+RUN apk upgrade --no-cache && \
+    apk add --no-cache su-exec curl icu-libs shadow && \
     groupmod -n watchback app && \
     usermod -l watchback -m -d /home/watchback app && \
     apk del --purge shadow
