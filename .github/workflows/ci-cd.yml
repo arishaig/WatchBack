@@ -60,7 +60,7 @@ jobs:
         run: dotnet test --no-build --filter "Category!=Accessibility&Category!=Integration" --verbosity normal --settings coverage.runsettings --results-directory ./TestResults
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage-report
@@ -80,7 +80,7 @@ jobs:
         run: dotnet test tests/WatchBack.Api.Tests --no-build --filter "Category=Accessibility" --verbosity normal --logger "trx;LogFileName=accessibility.trx" --results-directory ./TestResults
 
       - name: Upload accessibility test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: accessibility-test-results
@@ -88,7 +88,7 @@ jobs:
           retention-days: 14
 
       - name: Upload accessibility diagnostic artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: accessibility-diagnostics
@@ -105,7 +105,7 @@ jobs:
       - uses: actions/checkout@v6.0.2
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -132,7 +132,7 @@ jobs:
         uses: actions/checkout@v6.0.2
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
